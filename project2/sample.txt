@@ -1,0 +1,5 @@
+Unix is a family of operating systems. The Unix philosophy is simple:
+write programs that do one thing and do it well.
+The shell, the kernel and the tools work together.
+Unix and Linux share many ideas, and the UNIX tools (grep, wc) are small.
+Programs should work together; the output of one is the input of another.
