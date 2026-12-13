@@ -1,30 +1,22 @@
-/* analyzer.cpp - Project 1: Number Analyzer and Bit Calculator */
 #include <cstdio>
 #include <cstring>
 #include <climits>
 #include <cfloat>
 #include "analyzer.h"
 
-#define BITS 32   /* width of int used for binary output */
-
-/* Discards the rest of the current input line.
- * Parameters: none.  Returns: nothing. */
+#define BITS 32   
 void clearLine(void)
 {
     int c;
     while ((c = getchar()) != '\n' && c != EOF)
         ;
 }
-
-/* Prompts for an int and keeps asking until scanf succeeds.
- * Parameters: prompt - text shown to the user; out - where the value is stored.
- * Returns: 1 on success, 0 if input ended (EOF). */
 int readInt(const char *prompt, int *out)
 {
     int r;
     for (;;) {
         printf("%s", prompt);
-        r = scanf("%d", out);          /* return value is checked */
+        r = scanf("%d", out);        
         if (r == 1) {
             clearLine();
             return 1;
@@ -32,13 +24,10 @@ int readInt(const char *prompt, int *out)
         if (r == EOF)
             return 0;
         printf("  Invalid input! Please enter an integer.\n");
-        clearLine();                   /* drop the bad characters */
+        clearLine();                  
     }
 }
 
-/* Prints the lowest 'bits' bits of value in binary, using only >> and &.
- * Parameters: value - number to print; bits - how many bits (1..32).
- * Returns: nothing. */
 void printBinary(unsigned int value, int bits)
 {
     int i;
@@ -49,8 +38,6 @@ void printBinary(unsigned int value, int bits)
     }
 }
 
-/* Tests primality by trial division up to sqrt(n).
- * Parameters: n - number to test.  Returns: 1 if prime, else 0. */
 int isPrime(long long n)
 {
     long long i;
@@ -60,14 +47,12 @@ int isPrime(long long n)
     for (i = 2; i * i <= n; i++) {
         if (n % i == 0) {
             result = 0;
-            break;                     /* break used here */
+            break;                     
         }
     }
     return result;
 }
 
-/* Tests whether n equals the sum of its proper divisors.
- * Parameters: n - number to test.  Returns: 1 if perfect, else 0. */
 int isPerfect(long long n)
 {
     long long i, sum = 1;
@@ -83,14 +68,11 @@ int isPerfect(long long n)
     return sum == n;
 }
 
-/* Tests whether the decimal digits of n read the same both ways.
- * Parameters: n - non-negative number.  Returns: 1 if palindrome, else 0. */
 int isPalindrome(long long n)
 {
     char buf[32];
     int i, j;
     snprintf(buf, sizeof(buf), "%lld", n);
-    /* comma operator: two loop variables in one for statement */
     for (i = 0, j = (int)strlen(buf) - 1; i < j; i++, j--) {
         if (buf[i] != buf[j])
             break;
@@ -98,8 +80,6 @@ int isPalindrome(long long n)
     return i >= j;
 }
 
-/* Counts the 1 bits in value (clears the lowest set bit each step).
- * Parameters: value - number.  Returns: number of 1 bits. */
 int countOnes(unsigned int value)
 {
     int count = 0;
@@ -110,8 +90,6 @@ int countOnes(unsigned int value)
     return count;
 }
 
-/* Menu 1: prints sizeof and min/max limits of the basic types.
- * Parameters: none.  Returns: nothing. */
 void typeSizeTable(void)
 {
     printf("\n%-12s %-5s %-22s %-22s %-22s\n",
@@ -134,9 +112,6 @@ void typeSizeTable(void)
     printf("(float/double: smallest positive normal value and largest value)\n");
 }
 
-/* Menu 2: odd/even, sign, prime, perfect, palindrome, digit count, digit sum.
- * Prime/perfect/palindrome/digits use the absolute value of the input.
- * Parameters: none.  Returns: nothing. */
 void numberAnalysis(void)
 {
     int n;
@@ -156,7 +131,7 @@ void numberAnalysis(void)
     printf("Palindrome : %s\n", isPalindrome(m) ? "yes" : "no");
 
     t = m;
-    do {                               /* works for 0 too (1 digit) */
+    do {                              
         sum += (int)(t % 10);
         digits++;
         t /= 10;
@@ -165,9 +140,6 @@ void numberAnalysis(void)
     printf("Digit sum  : %d\n", sum);
 }
 
-/* Menu 3: prints a positive integer in bases 2, 8 and 16.
- * Binary is built only with >> and &.
- * Parameters: none.  Returns: nothing. */
 void baseConverter(void)
 {
     int n, i, started = 0;
@@ -191,8 +163,6 @@ void baseConverter(void)
     printf("Base 16: %X\n", (unsigned)n);
 }
 
-/* Menu 4: bitwise operators, popcount, and set/clear/toggle of the n-th bit.
- * Parameters: none.  Returns: nothing. */
 void bitOperations(void)
 {
     int a, b, s, n;
@@ -204,7 +174,7 @@ void bitOperations(void)
         if (!readInt("Shift amount (0-31): ", &s)) return;
     } while (s < 0 || s > 31 ? (printf("  Must be 0..31.\n"), 1) : 0);
 
-    ua = (unsigned int)a;              /* unsigned avoids undefined shifts */
+    ua = (unsigned int)a;              
     ub = (unsigned int)b;
 
     printf("\n%-8s %-12d ", "a", a);       printBinary(ua, BITS);
@@ -230,14 +200,10 @@ void bitOperations(void)
     printf("\n");
 }
 
-/* Menu 5: shows signed and unsigned wrap-around.
- * Parameters: none.  Returns: nothing. */
 void overflowExperiment(void)
 {
     int big = INT_MAX;
     unsigned int zero = 0;
-    /* Signed overflow is undefined behaviour in C/C++, so the addition is done
-     * in unsigned arithmetic and converted back (wraps on two's complement). */
     int wrapped = (int)((unsigned int)big + 1u);
     unsigned int under = zero - 1u;
 
@@ -251,8 +217,6 @@ void overflowExperiment(void)
            "     UINT_MAX (all bits set).\n");
 }
 
-/* Menu 6: integer division, modulo and implicit/explicit conversion.
- * Parameters: none.  Returns: nothing. */
 void divisionExperiment(void)
 {
     printf("7 / 2          = %d     (int / int -> integer division, fraction dropped)\n", 7 / 2);
